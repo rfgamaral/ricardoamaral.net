@@ -11,3 +11,4 @@
 
 /assets/images/open-graph-preview.png
   ! Cache-Control
+  Cache-Control: public, max-age=0, must-revalidate
