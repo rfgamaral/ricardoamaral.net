@@ -12,7 +12,6 @@ import plumber from 'gulp-plumber';
 import revAll from 'gulp-rev-all';
 import revDeleteOriginal from 'gulp-rev-delete-original';
 import gulpSass from 'gulp-sass';
-import ssi from 'gulp-ssi';
 import uglify from 'gulp-uglify';
 import watch from 'gulp-watch';
 
@@ -106,30 +105,24 @@ function watchTemplateTask() {
 
 /**
  * Build template related files for either production or development. If building for production,
- * all HTML will be minified and server-side includes will be parsed.
+ * all HTML will be minified.
  */
 function buildTemplateTask() {
-    const ssiOptions = {
-        root: './',
-    };
-
     return merge2(
-        src('./src/index.html')
-            .pipe(isProduction(ssi(ssiOptions)))
-            .pipe(
-                isProduction(
-                    htmlmin({
-                        collapseBooleanAttributes: true,
-                        collapseWhitespace: true,
-                        minifyCSS: true,
-                        minifyJS: true,
-                        removeComments: true,
-                        removeEmptyAttributes: true,
-                        removeOptionalTags: true,
-                        removeRedundantAttributes: true,
-                    })
-                )
-            ),
+        src('./src/index.html').pipe(
+            isProduction(
+                htmlmin({
+                    collapseBooleanAttributes: true,
+                    collapseWhitespace: true,
+                    minifyCSS: true,
+                    minifyJS: true,
+                    removeComments: true,
+                    removeEmptyAttributes: true,
+                    removeOptionalTags: true,
+                    removeRedundantAttributes: true,
+                })
+            )
+        ),
         src('./src/**/!(*.html|*.js|*.scss)', { nodir: true, encoding: false })
     ).pipe(dest('./dist'));
 }
