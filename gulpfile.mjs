@@ -135,6 +135,7 @@ function revStaticAssetsTask() {
     const revAllOptions = {
         dontGlobal: [/^\/favicon.ico$/g],
         dontRenameFile: ['index.html', 'open-graph-preview.png', '_headers'],
+        dontSearchFile: ['_headers'],
     };
 
     return src('./dist/**/*', { encoding: false })
