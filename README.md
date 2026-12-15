@@ -1,6 +1,6 @@
 # ricardoamaral.net
 
-A static personal website based on the [Aerial](https://html5up.net/aerial) theme from [HTML5 UP](https://html5up.net/) deployed to [ZEIT Now](https://zeit.co/).
+A static personal website based on the [Aerial](https://html5up.net/aerial) theme from [HTML5 UP](https://html5up.net/) deployed to [Cloudflare Workers](https://workers.cloudflare.com/).
 
 If you wish to fork this repository, please remove all private information regarding my persona and take the license section below into consideration.
 
