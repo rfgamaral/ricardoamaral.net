@@ -21,8 +21,8 @@
     "serve": "run-s clean gulp:development"
   },
   "devDependencies": {
-    "@babel/core": "7.29.19",
-    "@babel/preset-env": "7.29.17",
+    "@babel/core": "7.29.21",
+    "@babel/preset-env": "7.29.20",
     "@babel/register": "7.29.17",
     "browser-sync": "2.29.3",
     "cf": "1.1.0",
